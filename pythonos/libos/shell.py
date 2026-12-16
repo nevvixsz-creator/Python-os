@@ -868,6 +868,12 @@ class Shell:
         self.writeln(str(val))
         return 0
 
+    @cmd("koch", "Писать «koch golda» бесконечно (Ctrl+C — стоп)")
+    def cmd_koch(self, args: list[str]) -> int:
+        while True:
+            self.writeln("koch golda")
+            self.rt.cpu_yield()
+
     @cmd("fortune", "Случайная цитата")
     def cmd_fortune(self, args: list[str]) -> int:
         try:
